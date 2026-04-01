@@ -4,7 +4,6 @@ import { StatusCodes } from "http-status-codes";
 import { Morgan } from "./shared/morgan";
 import router from '../src/app/routes';
 import globalErrorHandler from './app/middlewares/globalErrorHandler';
-import handleStripeWebhook from "./webhook/handleStripeWebhook";
 import { requestLogger } from "./shared/response.time.logger";
 const app = express();
 //debug
@@ -15,11 +14,11 @@ app.use(requestLogger());
 
 
 // stripe webhook 
-app.use(
-    '/api/stripe/webhook',
-    express.raw({ type: 'application/json' }),
-    handleStripeWebhook
-);
+// app.use(
+//     '/api/stripe/webhook',
+//     express.raw({ type: 'application/json' }),
+//     handleStripeWebhook
+// );
 
 
 //body parser
