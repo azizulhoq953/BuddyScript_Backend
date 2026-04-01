@@ -35,7 +35,7 @@ router
 	);
 
 router
-	.route('/:postId/likes')
+	.route('/likes/:postId')
 	.post(
 		auth(USER_ROLES.ADMIN, USER_ROLES.PROVIDER, USER_ROLES.GENERAL, USER_ROLES.SUPER_ADMIN),
 		validateRequest(PostValidation.setLikeStateZodSchema),
@@ -47,7 +47,7 @@ router
 	);
 
 router
-	.route('/:postId/comments')
+	.route('/comments/:postId')
 	.post(
 		auth(USER_ROLES.ADMIN, USER_ROLES.PROVIDER, USER_ROLES.GENERAL, USER_ROLES.SUPER_ADMIN),
 		validateRequest(PostValidation.createCommentZodSchema),
@@ -59,7 +59,7 @@ router
 	);
 
 router
-	.route('/comments/:commentId/likes')
+	.route('/comments/likes/:commentId')
 	.post(
 		auth(USER_ROLES.ADMIN, USER_ROLES.PROVIDER, USER_ROLES.GENERAL, USER_ROLES.SUPER_ADMIN),
 		validateRequest(PostValidation.setLikeStateZodSchema),
@@ -71,7 +71,7 @@ router
 	);
 
 router
-	.route('/comments/:commentId/replies')
+	.route('/comments/replies/:commentId')
 	.post(
 		auth(USER_ROLES.ADMIN, USER_ROLES.PROVIDER, USER_ROLES.GENERAL, USER_ROLES.SUPER_ADMIN),
 		validateRequest(PostValidation.createReplyZodSchema),
@@ -83,7 +83,7 @@ router
 	);
 
 router
-	.route('/replies/:replyId/likes')
+	.route('/comnt-replies/likes/:replyId')
 	.post(
 		auth(USER_ROLES.ADMIN, USER_ROLES.PROVIDER, USER_ROLES.GENERAL, USER_ROLES.SUPER_ADMIN),
 		validateRequest(PostValidation.setLikeStateZodSchema),
