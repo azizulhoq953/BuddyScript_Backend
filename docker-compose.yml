@@ -3,7 +3,7 @@ services:
     image: redis:6-alpine
     container_name: own1-temp-redis
     ports:
-      - "6388:6388"
+      - "6379:6379"
     volumes:
       - redis_data:/data
     command: redis-server --appendonly yes

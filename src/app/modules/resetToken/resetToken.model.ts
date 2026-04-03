@@ -19,6 +19,9 @@ const resetTokenSchema = new Schema<IResetToken, ResetTokenModel>(
   { timestamps: true }
 );
 
+resetTokenSchema.index({ token: 1 }, { unique: true });
+resetTokenSchema.index({ expireAt: 1 }, { expireAfterSeconds: 0 });
+
 //token check
 resetTokenSchema.statics.isExistToken = async (
   token: string

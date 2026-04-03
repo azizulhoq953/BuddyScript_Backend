@@ -29,6 +29,8 @@ const auth = (...roles: string[]) => async (req: Request, res: Response, next: N
                 throw new ApiError(StatusCodes.FORBIDDEN,"You don't have permission to access this api");
             }
             next();
+        } else {
+            throw new ApiError(StatusCodes.UNAUTHORIZED, 'You are not authorized');
         }
     } catch (error) {
         next(error);

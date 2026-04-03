@@ -9,7 +9,7 @@ type JobData = {
 }
 
 const connection: ConnectionOptions = {
-    url: process.env.REDIS_URL ?? 'redis://redis:6379'
+    url: process.env.REDIS_URL ?? 'redis://127.0.0.1:6379'
 }
 
 export const notificationQueue = new Queue<JobData>('notifications', { connection })

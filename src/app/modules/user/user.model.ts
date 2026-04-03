@@ -31,6 +31,7 @@ const userSchema = new Schema<IUser, UserModal>(
       type: String,
       required: false,
       unique: true,
+      sparse: true,
       immutable: true,
       lowercase: true,
     },
@@ -38,6 +39,8 @@ const userSchema = new Schema<IUser, UserModal>(
     mobileNumber: {
       type: String,
       required: false,
+      unique: true,
+      sparse: true,
     },
 
     password: {
@@ -227,10 +230,12 @@ userSchema.pre('save', async function (next) {
 
   // Only set isUpdate to true when ALL three fields have values
   user.isUpdate = !!(hasTradelicences && hasProofOwnerId && hasSallonPhoto);
-  this.password = await bcrypt.hash(
-    this.password,
-    Number(config.bcrypt_salt_rounds)
-  );
+  if (this.isModified('password') && this.password) {
+    this.password = await bcrypt.hash(
+      this.password,
+      Number(config.bcrypt_salt_rounds)
+    );
+  }
 
   next();
 });

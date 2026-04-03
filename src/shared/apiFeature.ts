@@ -37,9 +37,9 @@ class QueryBuilder {
 
     async getPaginationInfo() {
         const total = await this.queryModel.model.countDocuments(this.queryModel.getQuery());
-        const totalPage = Math.ceil(total / 10);
         const page = Number(this.query.page) || 1;
         const limit = Number( this.query.limit) || 10;
+        const totalPage = Math.ceil(total / limit);
         
         return {
             total,

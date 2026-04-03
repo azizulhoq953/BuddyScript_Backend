@@ -83,14 +83,37 @@ const userStatisticsFromDB = async () => {
 
 
 const userListFromDB = async (query: Record<string, any>) => {
-    const result = new QueryBuilder(User.find(), query).paginate().filter().search(['name', 'email']);
+    const result = new QueryBuilder(User.find(), query).paginate().filter().search(['firstName', 'lastName', 'email']);
     const users = await result.queryModel;
     const pagination = result.getPaginationInfo();
 
     return { users, pagination };
 };
 
+const countSummaryFromDB = async () => {
+    // Stub: returns placeholder stats
+    return {
+        totalUsers: 0,
+        totalPosts: 0,
+        totalReservations: 0,
+    };
+};
 
+const revenueStatisticsFromDB = async () => {
+    // Stub: returns placeholder revenue stats
+    return {
+        totalRevenue: 0,
+        monthlyRevenue: [],
+    };
+};
+
+const reservationListFromDB = async (query: Record<string, any>) => {
+    // Stub: returns placeholder reservation list
+    return {
+        reservations: [],
+        pagination: { page: 1, limit: 10, total: 0, totalPage: 0 },
+    };
+};
 
 export const AdminService = {
     createAdminToDB,
@@ -98,4 +121,7 @@ export const AdminService = {
     getAdminFromDB,
     userStatisticsFromDB,
     userListFromDB,
+    countSummaryFromDB,
+    revenueStatisticsFromDB,
+    reservationListFromDB,
 };

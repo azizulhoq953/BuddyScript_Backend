@@ -20,6 +20,7 @@ router.patch('/update-location',
   
 router.post(
     '/create-admin',
+    auth(USER_ROLES.SUPER_ADMIN),
     validateRequest(UserValidation.createAdminZodSchema),
     UserController.createAdmin
 );
