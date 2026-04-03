@@ -13,11 +13,6 @@ router.post(
 );
 
 
-router.post(
-    '/forgot-password',
-    validateRequest(AuthValidation.createForgetPasswordZodSchema),
-    AuthController.forgetPassword
-);
 
 router.post(
     '/refresh-token',
@@ -25,11 +20,7 @@ router.post(
 );
 
 
-router.post(
-    '/reset-password',
-    validateRequest(AuthValidation.createResetPasswordZodSchema),
-    AuthController.resetPassword
-);
+
 
 router.post(
     '/resend-otp',
@@ -41,12 +32,6 @@ router.post(
     AuthController.socialLogin
 );
 
-router.post(
-    '/change-password',
-    auth(USER_ROLES.ADMIN, USER_ROLES.PROVIDER, USER_ROLES.GENERAL, USER_ROLES.SUPER_ADMIN),
-    validateRequest(AuthValidation.createChangePasswordZodSchema),
-    AuthController.changePassword
-);
 
 //verify email
 router.post(

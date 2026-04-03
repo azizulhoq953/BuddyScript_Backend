@@ -33,46 +33,6 @@ const loginUser = catchAsync(async (req: Request, res: Response) => {
 
 
 
-
-
-const forgetPassword = catchAsync(async (req: Request, res: Response) => {
-  const email = req.body.email;
-  const result = await AuthService.forgetPasswordToDB(email);
-
-  sendResponse(res, {
-    success: true,
-    statusCode: StatusCodes.OK,
-    message: 'Please check your email, we send a OTP!',
-    data: result
-  });
-});
-
-const resetPassword = catchAsync(async (req: Request, res: Response) => {
-  const token = req.headers.authorization;
-  const { ...resetData } = req.body;
-  const result = await AuthService.resetPasswordToDB(token!, resetData);
-
-  sendResponse(res, {
-    success: true,
-    statusCode: StatusCodes.OK,
-    message: 'Password reset successfully',
-    data: result
-  });
-});
-
-const changePassword = catchAsync(async (req: Request, res: Response) => {
-  const user = req.user;
-  const { ...passwordData } = req.body;
-  await AuthService.changePasswordToDB(user, passwordData);
-
-  sendResponse(res, {
-    success: true,
-    statusCode: StatusCodes.OK,
-    message: 'Password changed successfully',
-  });
-});
-
-
 const newAccessToken = catchAsync(async (req: Request, res: Response) => {
   const { refreshToken } = req.body;
   const result = await AuthService.newAccessTokenToUser(refreshToken);
@@ -125,9 +85,6 @@ const deleteUser = catchAsync(async (req: Request, res: Response) => {
 export const AuthController = {
   // verifyMobile,
   loginUser,
-  forgetPassword,
-  resetPassword,
-  changePassword,
   newAccessToken,
   resendVerificationEmail,
   socialLogin,

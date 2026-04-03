@@ -30,7 +30,7 @@ const userSchema = new Schema<IUser, UserModal>(
     email: {
       type: String,
       required: false,
-      unique: false,
+      unique: true,
       immutable: true,
       lowercase: true,
     },
