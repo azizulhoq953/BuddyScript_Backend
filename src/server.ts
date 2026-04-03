@@ -39,16 +39,17 @@ export async function main() {
         // Seed super admin
         await seedSuperAdmin();
 
-        // Start cron jobs ONLY in the first worker
-        // if (cluster.worker && cluster.worker.id === 1) {
-        //     startInAppCron();
-        //     logger.info(colors.cyan('📅 Cron jobs started in worker 1'));
-        // }
-
+        const host = '0.0.0.0';
         // Start HTTP server
+        // const port = typeof config.port === 'number' ? config.port : Number(config.port);
+        // const server = app.listen(port, config.ip_address as string, () => {
+        //     logger.info(colors.yellow(`♻️ Worker ${process.pid} listening on ${config.ip_address}:${config.port}`));
+        // });
+
+        //deployed purposes change
         const port = typeof config.port === 'number' ? config.port : Number(config.port);
-        const server = app.listen(port, config.ip_address as string, () => {
-            logger.info(colors.yellow(`♻️ Worker ${process.pid} listening on ${config.ip_address}:${config.port}`));
+        const server = app.listen(port, host, () => {
+            logger.info(colors.yellow(`♻️ Worker ${process.pid} listening on ${host}:${config.port}`));
         });
 
         // Setup Socket.IO
