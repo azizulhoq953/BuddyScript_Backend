@@ -47,7 +47,7 @@ const createUserToDB = async (payload: Partial<IUser>): Promise<IUser> => {
   };
   console.log('Generated OTP:', otp); 
   const createAccountTemplate = emailTemplate.createAccount(values);
-  emailHelper.sendEmail(createAccountTemplate);
+  await emailHelper.sendEmail(createAccountTemplate);
 
   const authentication = {
     oneTimeCode: otp,

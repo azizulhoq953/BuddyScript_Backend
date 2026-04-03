@@ -77,7 +77,7 @@ const forgetPasswordToDB = async (email: string) => {
     };
 
     const forgetPassword = emailTemplate.resetPassword(value);
-    emailHelper.sendEmail(forgetPassword);
+    await emailHelper.sendEmail(forgetPassword);
 
     //save to DB
     const authentication = {
@@ -274,7 +274,7 @@ const resendVerificationEmailToDB = async (email: string) => {
     };
 
     const accountEmailTemplate = emailTemplate.createAccount(emailValues);
-    emailHelper.sendEmail(accountEmailTemplate);
+    await emailHelper.sendEmail(accountEmailTemplate);
 
     // Update user with authentication details
     const authentication = {
