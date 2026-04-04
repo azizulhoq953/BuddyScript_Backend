@@ -39,18 +39,18 @@ export async function main() {
         // Seed super admin
         await seedSuperAdmin();
 
-        const host = '0.0.0.0';
+        // const host = '0.0.0.0';
         // Start HTTP server
-        // const port = typeof config.port === 'number' ? config.port : Number(config.port);
-        // const server = app.listen(port, config.ip_address as string, () => {
-        //     logger.info(colors.yellow(`♻️ Worker ${process.pid} listening on ${config.ip_address}:${config.port}`));
-        // });
-
-        //deployed purposes change
         const port = typeof config.port === 'number' ? config.port : Number(config.port);
-        const server = app.listen(port, host, () => {
-            logger.info(colors.yellow(`♻️ Worker ${process.pid} listening on ${host}:${config.port}`));
+        const server = app.listen(port, config.ip_address as string, () => {
+            logger.info(colors.yellow(`♻️ Worker ${process.pid} listening on ${config.ip_address}:${config.port}`));
         });
+
+        // //deployed purposes change
+        // const port = typeof config.port === 'number' ? config.port : Number(config.port);
+        // const server = app.listen(port, host, () => {
+        //     logger.info(colors.yellow(`♻️ Worker ${process.pid} listening on ${host}:${config.port}`));
+        // });
 
         // Setup Socket.IO
         const io = new Server(server, {
