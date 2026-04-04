@@ -9,6 +9,7 @@ import seedSuperAdmin from "./DB";
 import { setupCluster } from "./app/modules/cluster/node.cluster";
 import cluster from 'cluster';
 import { setupSecurity } from "./app/modules/cluster/setup.security";
+import { startCronScheduler } from "./shared/cronScheduler";
 
 //uncaught exception
 // process.on('uncaughtException', error => {
@@ -39,18 +40,18 @@ export async function main() {
         // Seed super admin
         await seedSuperAdmin();
 
-        // const host = '0.0.0.0';
+        const host = '0.0.0.0';
         // Start HTTP server
-        const port = typeof config.port === 'number' ? config.port : Number(config.port);
-        const server = app.listen(port, config.ip_address as string, () => {
-            logger.info(colors.yellow(`♻️ Worker ${process.pid} listening on ${config.ip_address}:${config.port}`));
-        });
+        // const port = typeof config.port === 'number' ? config.port : Number(config.port);
+        // const server = app.listen(port, config.ip_address as string, () => {
+        //     logger.info(colors.yellow(`♻️ Worker ${process.pid} listening on ${config.ip_address}:${config.port}`));
+        // });
 
         // //deployed purposes change
-        // const port = typeof config.port === 'number' ? config.port : Number(config.port);
-        // const server = app.listen(port, host, () => {
-        //     logger.info(colors.yellow(`♻️ Worker ${process.pid} listening on ${host}:${config.port}`));
-        // });
+        const port = typeof config.port === 'number' ? config.port : Number(config.port);
+        const server = app.listen(port, host, () => {
+            logger.info(colors.yellow(`♻️ Worker ${process.pid} listening on ${host}:${config.port}`));
+        });
 
         // Setup Socket.IO
         const io = new Server(server, {
@@ -61,6 +62,9 @@ export async function main() {
         });
 
         socketHelper.socket(io);
+
+        // Start cron job to keep server warm (prevent cold start)
+        startCronScheduler();
 
         // Store in global for graceful shutdown
         global.httpServer = server;

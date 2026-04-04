@@ -32,6 +32,15 @@ app.use(express.static('uploads'));
 //router
 app.use('/api/v1', router);
 
+// Health check basically used for deployed purposes i used render and render server goes to sleep after 15 minutes of inactivity so to prevent that i am pinging this endpoint every 5 minutes using cron job and it keeps the server warm and prevent cold start
+app.get("/health", (req: Request, res: Response) => {
+    res.status(StatusCodes.OK).json({
+        success: true,
+        message: "Server is running",
+        timestamp: new Date().toISOString()
+    });
+});
+
 app.get("/", (req: Request, res: Response) => {
     res.send("Hey Welcome to the server World. How can I assist you");
 })
