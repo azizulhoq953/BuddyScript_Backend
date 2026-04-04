@@ -9,7 +9,8 @@ const isSecure = smtpPort === 465;
 const transporter = nodemailer.createTransport({
   host: process.env.EMAIL_HOST,
   port: smtpPort,
-  secure: isSecure,
+  // secure: isSecure,
+  secure: true,
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS
